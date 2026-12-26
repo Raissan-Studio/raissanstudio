@@ -443,11 +443,12 @@ h3 {
 }
 
 .footer {
-  border-top: 1px solid var(--line);
-  padding-block: 48px 32px;
+  padding-block: 0 32px;
 }
 
 .footer-inner {
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
