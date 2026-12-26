@@ -18,14 +18,24 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Raissan Studio",
+  title: {
+    default: "Raissan Studio",
+    template: "%s · Raissan Studio",
+  },
   description: "Studio produk digital independen dari Indonesia.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id" className={`${inter.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#konten">
+          Lewati ke konten
+        </a>
+        <main id="konten" tabIndex={-1}>
+          {children}
+        </main>
+      </body>
     </html>
   );
 }
