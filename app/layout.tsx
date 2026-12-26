@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#konten">
           Lewati ke konten
         </a>
+        <Nav />
         <main id="konten" tabIndex={-1}>
           {children}
         </main>
