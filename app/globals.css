@@ -442,6 +442,8 @@ h3 {
 }
 
 .footer {
+  background: var(--bg);
+  color: var(--text);
   padding-block: 0 32px;
 }
 
