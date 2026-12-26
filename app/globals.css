@@ -12,6 +12,7 @@
   --mint: #A6E8CF;
   --error: #FF9B93;
   --radius: 8px;
+  --link: var(--text);
   --focus: var(--mint);
   color-scheme: dark;
 }
@@ -22,8 +23,27 @@
   --text: #171923;
   --muted: #4A4D5C;
   --line: #D8D6CF;
+  --link: #4A4BD0;
   --focus: var(--text);
   color-scheme: light;
+}
+
+/* Cara kerja: latar #FFFFFF dengan token teks .light */
+.light-white {
+  --bg: #FFFFFF;
+  --surface: #F4F3EF;
+  --text: #171923;
+  --muted: #4A4D5C;
+  --line: #D8D6CF;
+  --link: #4A4BD0;
+  --focus: var(--text);
+  color-scheme: light;
+}
+
+.light,
+.light-white {
+  background: var(--bg);
+  color: var(--text);
 }
 
 @theme inline {
@@ -36,6 +56,7 @@
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
   --color-mint: var(--mint);
+  --color-link: var(--link);
   --color-error: var(--error);
   --radius-control: var(--radius);
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -54,6 +75,10 @@ body {
   color: var(--text);
   font-size: 18px;
   line-height: 29px;
+}
+
+a {
+  color: var(--link);
 }
 
 h1,
