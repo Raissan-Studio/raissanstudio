@@ -12,7 +12,7 @@ export default function LayananPage() {
     <section className="section">
       <div className="site-container">
         <p className="eyebrow">Layanan</p>
-        <h1 className="type-h1 page-title">Butuhnya yang mana?</h1>
+        <h1 className="type-h1 page-title">Mau dibikinin yang mana?</h1>
         <p className="page-lead">Tiga bentuk bantuan yang paling sering dibutuhkan. Lingkupnya kita sepakati bareng.</p>
 
         <div className="service-detail-list">

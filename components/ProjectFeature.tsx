@@ -31,7 +31,7 @@ export default function ProjectFeature() {
         <div className="project-copy">
           <p className="project-kind">{project.kind === "mandiri" ? "Proyek konsep mandiri" : project.kind === "simulasi" ? "Proyek simulasi" : "Proyek klien"}</p>
           <h2 id="proyek-title" className="type-h2 section-title">
-            Jangan cuma baca, cobain.
+            Nih, pencet-pencet aja.
           </h2>
           <p className="project-name type-h3">{project.title}</p>
           <p className="project-summary">{project.summary}</p>

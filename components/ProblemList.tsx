@@ -18,7 +18,7 @@ export default function ProblemList() {
     <section className="section light" aria-labelledby="masalah-title">
       <div className="site-container">
         <h2 id="masalah-title" className="type-h2 section-title">
-          Pernah ngalamin ini?
+          Ini kamu bukan?
         </h2>
         <div className="problem-list">
           {problems.map((item) => (

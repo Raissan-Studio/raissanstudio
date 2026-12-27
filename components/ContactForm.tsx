@@ -18,6 +18,7 @@ export default function ContactForm() {
     if (String(data.get("website") || "").trim() !== "") {
       setStatus("success");
       form.reset();
+      window.dispatchEvent(new CustomEvent("raissan:form-success"));
       return;
     }
 
@@ -79,6 +80,7 @@ export default function ContactForm() {
       }
       setStatus("success");
       form.reset();
+      window.dispatchEvent(new CustomEvent("raissan:form-success"));
     } catch {
       setStatus("error");
       setErrorMsg("Maaf, pesanmu belum terkirim. Coba sekali lagi, atau kirim langsung ke raissanstudio@gmail.com.");
@@ -90,7 +92,7 @@ export default function ContactForm() {
       <div className="site-container layout-grid contact-grid">
         <div className="contact-copy">
           <h2 id="kontak-title" className="type-h2 section-title">
-            Ceritain aja dulu. Belum rapi juga nggak apa-apa.
+            Ceritain aja. Berantakan juga nggak apa-apa.
           </h2>
           <p className="contact-lead">
             Lagi kepikiran apa? Tulis pakai bahasamu sendiri, nanti kita cari
@@ -138,8 +140,7 @@ export default function ContactForm() {
 
             {status === "success" ? (
               <p className="form-status form-status-success" role="status">
-                Makasih sudah cerita! Pesanmu sudah masuk. Saya baca dulu, lalu
-                saya kabari lewat kontak yang kamu tulis.
+                Yes, sampai! Makasih udah cerita. Saya baca dulu, nanti saya kabari.
               </p>
             ) : null}
             {status === "error" ? (

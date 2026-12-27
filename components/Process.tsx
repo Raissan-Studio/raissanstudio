@@ -38,7 +38,7 @@ export default function Process() {
     <section className="section light-white" aria-labelledby="cara-kerja-title">
       <div className="site-container">
         <h2 id="cara-kerja-title" className="type-h2 section-title">
-          Kamu selalu tahu sampai mana.
+          Tenang, nggak bakal ditinggal ngilang.
         </h2>
         <ol ref={ref} className={`process-list ${filled ? "is-filled" : ""}`}>
           {steps.map((step, index) => (

@@ -11,7 +11,7 @@ export default function TentangPage() {
     <section className="section">
       <div className="site-container">
         <p className="eyebrow">Tentang</p>
-        <h1 className="type-h1 page-title">Yang bales chat kamu, yang ngerjain juga.</h1>
+        <h1 className="type-h1 page-title">Halo, saya yang bakal ngerjain.</h1>
         <p className="page-lead">
           Raissan Studio adalah studio produk digital independen dari
           Indonesia. Di sini kamu ngobrol langsung sama saya, dari cerita

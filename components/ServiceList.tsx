@@ -76,7 +76,7 @@ export default function ServiceList() {
     <section className="section light" aria-labelledby="layanan-title">
       <div className="site-container">
         <h2 id="layanan-title" className="type-h2 section-title">
-          Butuhnya yang mana?
+          Mau dibikinin yang mana?
         </h2>
         <div className="service-grid">
           {services.map((service) => (

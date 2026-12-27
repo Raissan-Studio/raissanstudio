@@ -15,7 +15,7 @@ export default function ProyekPage() {
     <section className="section">
       <div className="site-container">
         <p className="eyebrow">Proyek</p>
-        <h1 className="type-h1 page-title">Jangan cuma baca, cobain.</h1>
+        <h1 className="type-h1 page-title">Nih, pencet-pencet aja.</h1>
         <p className="page-lead">Lihat hasilnya, coba demonya, lalu baca ceritanya.</p>
 
         <div className="project-list">
