@@ -30,92 +30,171 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+function centerOf(el: HTMLElement | null | undefined) {
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
 export default function OrderScene() {
   const [order, setOrder] = useState<Chip[]>(() => [...chipsData]);
   const [placed, setPlaced] = useState<Partial<Record<SlotKey, Chip>>>({});
-  const [selected, setSelected] = useState<SlotKey | null>(null);
   const [mood, setMood] = useState<"idle" | "push" | "celebrate" | "nope">("idle");
   const [wrongSlot, setWrongSlot] = useState<SlotKey | null>(null);
   const [bounced, setBounced] = useState<SlotKey | null>(null);
+  const [returning, setReturning] = useState<SlotKey | null>(null);
   const [dragging, setDragging] = useState<SlotKey | null>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
-  const dragOrigin = useRef<{ x: number; y: number; id: SlotKey } | null>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
+  const [hoverSlot, setHoverSlot] = useState<SlotKey | null>(null);
+  const [demoStep, setDemoStep] = useState<"idle" | "reach" | "drag" | "return" | "hint">("idle");
+  const [demoChip, setDemoChip] = useState<SlotKey | null>(null);
+  const [demoPos, setDemoPos] = useState<{ x: number; y: number } | null>(null);
   const [announce, setAnnounce] = useState("");
+
+  const chipRefs = useRef<Partial<Record<SlotKey, HTMLButtonElement | null>>>({});
+  const slotRefs = useRef<Partial<Record<SlotKey, HTMLDivElement | null>>>({});
+  const dragOrigin = useRef<{ x: number; y: number; id: SlotKey } | null>(null);
+  const didDragRef = useRef(false);
+  const touchedRef = useRef(false);
+  const timers = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+
+  useEffect(() => () => clearTimers(), []);
+
+  // Demo otomatis: Si Kotak menyeret satu chat ke slot lalu mengembalikannya.
+  useEffect(() => {
+    const chip = order[0];
+    if (!chip) return;
+    const start = chip.id;
+    later(() => {
+      if (touchedRef.current) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setDemoStep("hint");
+        return;
+      }
+      setDemoChip(start);
+      setDemoStep("reach");
+      const from = centerOf(chipRefs.current[start]);
+      const to = centerOf(slotRefs.current[start]);
+      later(() => {
+        if (touchedRef.current) return;
+        setDemoStep("drag");
+        setDemoPos(from);
+      }, 550);
+      later(() => {
+        if (touchedRef.current) return;
+        setDemoPos(to);
+      }, 1050);
+      later(() => {
+        if (touchedRef.current) return;
+        setDemoStep("return");
+        setMood("nope");
+        setDemoPos(from);
+      }, 1700);
+      later(() => {
+        if (touchedRef.current) return;
+        setDemoChip(null);
+        setDemoPos(null);
+        setDemoStep("hint");
+        setMood("idle");
+      }, 2250);
+    }, 700);
+    return () => clearTimers();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function cancelDemo() {
+    if (demoStep !== "idle") {
+      clearTimers();
+      setDemoStep("idle");
+      setDemoChip(null);
+      setDemoPos(null);
+    }
+    touchedRef.current = true;
+  }
 
   const doneCount = Object.keys(placed).length;
   const complete = doneCount === slots.length;
   const total = placed.menu && placed.porsi ? 30 * 25000 : 0;
-
-
   function reset(shuffleIt = true) {
+    clearTimers();
+    touchedRef.current = true;
     setPlaced({});
-    setSelected(null);
     setMood("idle");
     setWrongSlot(null);
     setBounced(null);
+    setReturning(null);
     setDragging(null);
     setDragPos(null);
+    setHoverSlot(null);
+    setDemoStep("hint");
+    setDemoChip(null);
+    setDemoPos(null);
     setAnnounce("Papan diacak.");
     if (shuffleIt) setOrder(shuffle(chipsData));
   }
 
-  function placeChip(chipId: SlotKey, slotKey: SlotKey) {
+  function placeChip(chipId: SlotKey, slotKey: SlotKey, fromTap = false) {
     if (placed[slotKey]) return;
     const chip = chipsData.find((c) => c.id === chipId);
     if (!chip) return;
     if (chipId === slotKey) {
       const next = { ...placed, [slotKey]: chip };
       setPlaced(next);
-      setSelected(null);
       const willComplete = Object.keys(next).length === slots.length;
       setMood(willComplete ? "celebrate" : "push");
       setBounced(slotKey);
-      setAnnounce(willComplete ? "Semua beres!" : `${chip.label} masuk ke ${slotKey}.`);
-      window.setTimeout(() => setBounced(null), 350);
-      if (!willComplete) window.setTimeout(() => setMood((m) => (m === "push" ? "idle" : m)), 500);
+      setAnnounce(willComplete ? "Semua beres!" : `${chip.label} masuk.`);
+      later(() => setBounced(null), 350);
+      if (!willComplete) later(() => setMood((m) => (m === "push" ? "idle" : m)), 500);
     } else {
       setMood("nope");
       setWrongSlot(slotKey);
-      setAnnounce("Belum pas. Coba slot lain.");
-      window.setTimeout(() => setWrongSlot(null), 350);
-      window.setTimeout(() => setMood((m) => (m === "nope" ? "idle" : m)), 500);
-      setSelected(null);
+      setReturning(chipId);
+      setAnnounce("Belum pas. Coba lagi.");
+      later(() => setWrongSlot(null), 350);
+      later(() => setReturning(null), 400);
+      later(() => setMood((m) => (m === "nope" ? "idle" : m)), 500);
     }
-  }
-
-  function onChipClick(id: SlotKey) {
-    if (placed[id]) return;
-    setSelected((s) => (s === id ? null : id));
-  }
-
-  function onSlotClick(slotKey: SlotKey) {
-    if (placed[slotKey]) return;
-    if (selected) placeChip(selected, slotKey);
+    if (!fromTap) return;
   }
 
   function autoSolve() {
+    cancelDemo();
     clearTimers();
-    setSelected(null);
     setMood("push");
     const remaining = slots.map((s) => s.key).filter((k) => !placed[k]);
     remaining.forEach((key, i) => {
-      window.setTimeout(() => {
+      later(() => {
         const chip = chipsData.find((c) => c.id === key)!;
         setPlaced((p) => ({ ...p, [key]: chip }));
         setBounced(key);
         setAnnounce(`${chip.label} masuk.`);
-        window.setTimeout(() => setBounced(null), 300);
-        if (i === remaining.length - 1) window.setTimeout(() => setMood("celebrate"), 250);
+        later(() => setBounced(null), 300);
+        if (i === remaining.length - 1) later(() => setMood("celebrate"), 250);
       }, i * 350);
     });
   }
 
-  const timers = useRef<number[]>([]);
-  function clearTimers() { timers.current.forEach((t) => window.clearTimeout(t)); timers.current = []; }
-  useEffect(() => () => clearTimers(), []);
+  function onChipClick(id: SlotKey) {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    cancelDemo();
+    // Ketuk (atau Enter/Space di keyboard) mengisi slot yang sesuai langsung.
+    placeChip(id, id, true);
+  }
 
   function onPointerDown(e: React.PointerEvent<HTMLButtonElement>, id: SlotKey) {
+    cancelDemo();
     if (placed[id]) return;
     dragOrigin.current = { x: e.clientX, y: e.clientY, id };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -127,44 +206,63 @@ export default function OrderScene() {
     const dy = e.clientY - origin.y;
     if (!dragging) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { dragOrigin.current = null; return; }
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { dragOrigin.current = null; return; }
       setDragging(origin.id);
-      setSelected(origin.id);
+      didDragRef.current = true;
     }
     setDragPos({ x: e.clientX, y: e.clientY });
+    const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null;
+    const slotKey = (el?.closest?.("[data-slot]") as HTMLElement | null)?.dataset.slot as SlotKey | undefined;
+    setHoverSlot(slotKey && !placed[slotKey] ? slotKey : null);
   }
   function onPointerUp() {
     if (dragging && dragPos) {
       const el = document.elementFromPoint(dragPos.x, dragPos.y) as HTMLElement | null;
-      const slotEl = el?.closest?.("[data-slot]") as HTMLElement | null;
-      const slotKey = slotEl?.dataset.slot as SlotKey | undefined;
+      const slotKey = (el?.closest?.("[data-slot]") as HTMLElement | null)?.dataset.slot as SlotKey | undefined;
       if (slotKey) placeChip(dragging, slotKey);
+      else { setReturning(dragging); later(() => setReturning(null), 400); }
     }
     setDragging(null);
     setDragPos(null);
+    setHoverSlot(null);
     dragOrigin.current = null;
   }
 
   const remaining = order.filter((c) => !placed[c.id]);
+  const liftId = dragging ?? (demoStep === "drag" || demoStep === "return" ? demoChip : null);
+  const liftPos = dragging ? dragPos : demoPos;
+  const liftLabel = chipsData.find((c) => c.id === liftId)?.label;
+  const matchSlot = liftId && !placed[liftId] ? liftId : null;
+  const mascotClass = demoStep === "reach" ? "is-demo-reach"
+    : demoStep === "drag" || demoStep === "return" ? "is-demo-push" : "";
 
   return (
-    <div className="order-scene" ref={boardRef}>
+    <div className="order-scene" onPointerDownCapture={cancelDemo} onKeyDownCapture={cancelDemo}>
       <div className="order-board">
         <div className="order-pool" aria-label="Chat yang perlu dirapikan">
           <p className="order-pool-label type-label">Seret atau ketuk, lalu taruh ke slot</p>
           <div className="order-chips">
-            {remaining.map((chip) => (
+            {remaining.map((chip, i) => (
               <button
                 key={chip.id}
+                ref={(el) => { chipRefs.current[chip.id] = el; }}
                 type="button"
-                className={`order-chip ${selected === chip.id ? "is-selected" : ""} ${dragging === chip.id ? "is-dragging" : ""}`}
+                className={`order-chip ${dragging === chip.id ? "is-source-ghost" : ""} ${returning === chip.id ? "is-returning" : ""}`}
+                style={{ animationDelay: `${i * 90}ms` }}
                 onClick={() => onChipClick(chip.id)}
                 onPointerDown={(e) => onPointerDown(e, chip.id)}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
-                aria-pressed={selected === chip.id}
+                aria-label={`${chip.label}, ketuk untuk memasukkan ke slot ${chip.id}`}
               >
-                {chip.label}
+                <span className="order-chip-grip" aria-hidden="true">
+                  <svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor">
+                    <circle cx="2.5" cy="3" r="1.2" /><circle cx="7.5" cy="3" r="1.2" />
+                    <circle cx="2.5" cy="8" r="1.2" /><circle cx="7.5" cy="8" r="1.2" />
+                    <circle cx="2.5" cy="13" r="1.2" /><circle cx="7.5" cy="13" r="1.2" />
+                  </svg>
+                </span>
+                <span>{chip.label}</span>
               </button>
             ))}
             {remaining.length === 0 ? <span className="order-pool-done type-label">Semua sudah rapi.</span> : null}
@@ -172,7 +270,12 @@ export default function OrderScene() {
         </div>
 
         <div className="order-card-wrap">
-          <Mascot mood={mood} className="order-mascot" />
+          <div className="order-mascot-row">
+            <Mascot mood={mood} className={`order-mascot ${mascotClass}`} />
+            <p className={`order-hint ${demoStep === "hint" ? "is-visible" : ""}`} aria-live="polite">
+              {demoStep === "hint" ? "Sekarang giliranmu" : ""}
+            </p>
+          </div>
           <div className={`order-card ${complete ? "is-complete" : ""}`}>
             <div className="order-card-head">
               <p className="tidy-card-title">{complete ? "Beres!" : "Pesanan"} <span className="tidy-dot" /></p>
@@ -181,18 +284,19 @@ export default function OrderScene() {
             <div className="order-slots">
               {slots.map((slot) => {
                 const chip = placed[slot.key];
+                const glowing = !chip && (matchSlot === slot.key || hoverSlot === slot.key);
                 return (
-                  <button
+                  <div
                     key={slot.key}
-                    type="button"
+                    ref={(el) => { slotRefs.current[slot.key] = el; }}
                     data-slot={slot.key}
-                    className={`order-slot ${chip ? "is-filled" : ""} ${selected && !chip ? "is-target" : ""} ${wrongSlot === slot.key ? "is-wrong" : ""} ${bounced === slot.key ? "is-bounced" : ""}`}
-                    onClick={() => onSlotClick(slot.key)}
+                    className={`order-slot ${chip ? "is-filled" : ""} ${glowing ? "is-match" : ""} ${wrongSlot === slot.key ? "is-wrong" : ""} ${bounced === slot.key ? "is-bounced" : ""}`}
                     aria-label={`Slot ${slot.label}${chip ? `, terisi ${chip.value}` : ", kosong"}`}
                   >
                     <span className="order-slot-label">{slot.label}</span>
                     <span className="order-slot-value">{chip ? chip.value : "Taruh di sini"}</span>
-                  </button>
+                    {chip ? <span className="order-slot-check" aria-hidden="true">✓</span> : null}
+                  </div>
                 );
               })}
             </div>
@@ -200,6 +304,7 @@ export default function OrderScene() {
               <span>Total</span>
               <strong>{total ? `Rp${total.toLocaleString("id-ID")}` : "—"}</strong>
             </div>
+            {complete ? <span className="order-stamp" aria-hidden="true">Beres!</span> : null}
           </div>
         </div>
       </div>
@@ -214,6 +319,23 @@ export default function OrderScene() {
           <p className="order-success-text">Sudah rapi. Usahamu juga bisa gini.</p>
           <Link href="#cerita" className="btn btn-primary">Mau usahamu serapi ini? Ceritain, yuk</Link>
         </div>
+      ) : null}
+
+      {liftId && liftPos && liftLabel ? (
+        <span
+          className="order-chip is-lifted"
+          style={{ transform: `translate(${liftPos.x}px, ${liftPos.y}px) translate(-50%, -50%) scale(1.05) rotate(-3deg)` }}
+          aria-hidden="true"
+        >
+          <span className="order-chip-grip">
+            <svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor">
+              <circle cx="2.5" cy="3" r="1.2" /><circle cx="7.5" cy="3" r="1.2" />
+              <circle cx="2.5" cy="8" r="1.2" /><circle cx="7.5" cy="8" r="1.2" />
+              <circle cx="2.5" cy="13" r="1.2" /><circle cx="7.5" cy="13" r="1.2" />
+            </svg>
+          </span>
+          <span>{liftLabel}</span>
+        </span>
       ) : null}
 
       <span className="sr-only" role="status" aria-live="polite">{announce}</span>
