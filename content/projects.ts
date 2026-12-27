@@ -21,12 +21,12 @@ export const projects: Project[] = [
     summary:
       "Form pesanan untuk katering fiktif. Pilih menu, isi acara, pesanannya langsung tersusun rapi.",
     problem:
-      "Pesanan katering kecil sering datang lewat chat, lalu detailnya tercecer.",
+      "Pesanan lewat chat bisa kurang lengkap, jadi penjual perlu bertanya ulang.",
     solution:
       "Satu halaman form yang menyusun tanggal, porsi, alamat, dan catatan jadi ringkasan pesanan.",
     decisions: [
-      "Satu halaman dulu supaya pemesan bisa langsung kirim detail.",
-      "Ringkasan pesanan dibuat otomatis agar tidak perlu salin-tempel manual.",
+      "Dibuat satu halaman supaya mengisinya nggak ribet.",
+      "Ringkasan disusun otomatis, tinggal dikirim atau disalin.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     limits: [

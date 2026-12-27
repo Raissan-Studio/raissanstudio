@@ -1,5 +1,6 @@
 "use client";
 
+import type { FormEvent } from "react";
 import { useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -8,7 +9,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -26,19 +27,24 @@ export default function ContactForm() {
 
     if (nama.length < 2 || nama.length > 60) {
       setStatus("error");
-      setErrorMsg("Tulis namamu dulu.");
+      setErrorMsg("Boleh tahu nama kamu?");
       return;
     }
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontak);
     const phoneOk = /^[0-9+\-\s()]{9,20}$/.test(kontak) && kontak.replace(/\D/g, "").length >= 9 && kontak.replace(/\D/g, "").length <= 15;
     if (!emailOk && !phoneOk) {
       setStatus("error");
-      setErrorMsg("Isi email atau nomor WhatsApp yang bisa dihubungi.");
+      setErrorMsg("Sepertinya email atau nomornya belum pas. Boleh dicek lagi?");
       return;
     }
-    if (cerita.length < 10 || cerita.length > 500) {
+    if (cerita.length < 10) {
       setStatus("error");
-      setErrorMsg("Ceritakan sedikit kebutuhanmu.");
+      setErrorMsg("Boleh ceritain sedikit lagi? Minimal 10 karakter.");
+      return;
+    }
+    if (cerita.length > 500) {
+      setStatus("error");
+      setErrorMsg("Ceritanya kepanjangan sedikit. Maksimal 500 karakter, ya.");
       return;
     }
 
@@ -66,7 +72,7 @@ export default function ContactForm() {
         const msg = String(json.message || "");
         if (msg.toLowerCase().includes("activation")) {
           setStatus("error");
-          setErrorMsg("Form butuh aktivasi sekali. Cek email raissanstudio@gmail.com lalu klik tautan aktivasi FormSubmit.");
+          setErrorMsg("Maaf, pesanmu belum terkirim. Coba sekali lagi, atau kirim langsung ke raissanstudio@gmail.com.");
           return;
         }
         throw new Error("Gagal");
@@ -75,7 +81,7 @@ export default function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
-      setErrorMsg("Belum terkirim. Coba lagi, atau email ke raissanstudio@gmail.com.");
+      setErrorMsg("Maaf, pesanmu belum terkirim. Coba sekali lagi, atau kirim langsung ke raissanstudio@gmail.com.");
     }
   }
 
@@ -84,11 +90,11 @@ export default function ContactForm() {
       <div className="site-container layout-grid contact-grid">
         <div className="contact-copy">
           <h2 id="kontak-title" className="type-h2 section-title">
-            Ceritain aja dulu, belum rapi juga nggak apa-apa.
+            Ceritain aja dulu. Belum rapi juga nggak apa-apa.
           </h2>
           <p className="contact-lead">
-            Ceritakan apa yang lagi kamu pikirkan. Nanti kita lihat bareng
-            bentuk bantuannya.
+            Lagi kepikiran apa? Tulis pakai bahasamu sendiri, nanti kita cari
+            bareng solusi yang cocok.
           </p>
         </div>
 
@@ -127,12 +133,13 @@ export default function ContactForm() {
             </div>
 
             <p className="form-note type-label">
-              Data ini dipakai untuk membalas pesanmu dan diteruskan lewat layanan form pihak ketiga.
+              Datamu dipakai untuk membalas pesan ini, dan dikirim lewat layanan form pihak ketiga (FormSubmit).
             </p>
 
             {status === "success" ? (
               <p className="form-status form-status-success" role="status">
-                Ceritamu sudah terkirim. Makasih!
+                Makasih sudah cerita! Pesanmu sudah masuk. Saya baca dulu, lalu
+                saya kabari lewat kontak yang kamu tulis.
               </p>
             ) : null}
             {status === "error" ? (
@@ -142,7 +149,7 @@ export default function ContactForm() {
             ) : null}
 
             <button type="submit" className="btn btn-primary form-submit" disabled={status === "sending"}>
-              {status === "sending" ? "Mengirim..." : "Kirim cerita"}
+              {status === "sending" ? "Lagi dikirim..." : "Kirim cerita"}
             </button>
           </form>
         </div>

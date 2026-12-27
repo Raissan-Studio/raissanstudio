@@ -13,8 +13,9 @@ export default function TentangPage() {
         <p className="eyebrow">Tentang</p>
         <h1 className="type-h1 page-title">Yang bales chat kamu, yang ngerjain juga.</h1>
         <p className="page-lead">
-          Raissan Studio itu studio produk digital independen dari Indonesia.
-          Kamu ngobrol langsung sama saya, dari awal sampai online.
+          Raissan Studio adalah studio produk digital independen dari
+          Indonesia. Di sini kamu ngobrol langsung sama saya, dari cerita
+          pertama sampai hasilnya jadi.
         </p>
 
         <div className="about-page-grid">
