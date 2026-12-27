@@ -19,7 +19,7 @@ export const projects: Project[] = [
     title: "Dapur Contoh",
     kind: "mandiri",
     summary:
-      "Proyek konsep mandiri: form pesanan untuk katering fiktif. Pilih menu, isi acara, pesanannya langsung tersusun rapi.",
+      "Form pesanan untuk katering fiktif. Pilih menu, isi acara, pesanannya langsung tersusun rapi.",
     problem:
       "Pesanan katering kecil sering datang lewat chat, lalu detailnya tercecer.",
     solution:
