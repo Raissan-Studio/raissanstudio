@@ -6,21 +6,26 @@ export default function Hero() {
     <section className="section hero" aria-labelledby="hero-title">
       <div className="site-container layout-grid hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Studio independen dari Indonesia.</p>
           <h1 id="hero-title" className="type-h1 hero-title">
-            Punya ide atau kerjaan yang ribet? Yuk, dibikin lebih rapi.
+            Chat numpuk, pesanan kececer? Yuk, dirapiin.
           </h1>
           <p className="hero-lead">
-            Saya bantu bikin website, aplikasi web, dan MVP untuk usaha kecil dan
-            founder.
+            Saya bikin website, aplikasi web, dan versi awal produk buat usaha
+            kecil dan founder. Kamu cerita masalahnya, saya bantu cari bentuk
+            yang pas.
           </p>
           <div className="hero-actions">
-            <Link href="/kontak" className="btn btn-primary">
+            <Link href="#cerita" className="btn btn-primary">
               Ceritain kebutuhanmu
             </Link>
-            <Link href="/proyek" className="btn btn-secondary">
-              Lihat proyek
-            </Link>
+            <a
+              href="https://dapurkatering.vercel.app/"
+              className="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Coba demonya
+            </a>
           </div>
         </div>
 

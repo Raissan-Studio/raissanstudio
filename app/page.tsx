@@ -4,16 +4,14 @@ import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
 import ProblemList from "@/components/ProblemList";
 import Process from "@/components/Process";
+import ProjectFeature from "@/components/ProjectFeature";
 import ServiceList from "@/components/ServiceList";
-import { projects } from "@/content/projects";
 
 export default function HomePage() {
-  const publishedProjects = projects.filter((project) => project.published);
-  void publishedProjects;
-
   return (
     <>
       <Hero />
+      <ProjectFeature />
       <ProblemList />
       <ServiceList />
       <Process />
