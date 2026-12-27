@@ -40,3 +40,4 @@ next-env.d.ts
 
 # local documents (PRD & DESIGN; not published to GitHub)
 /docs/
+screenshots/
