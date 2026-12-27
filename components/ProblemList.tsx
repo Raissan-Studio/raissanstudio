@@ -1,15 +1,15 @@
 const problems = [
   {
     chat: "Kak, pesanan saya yang kemarin gimana?",
-    answer: "Detail pesanan dikumpulkan dalam format yang sama.",
+    answer: "Detailnya dikumpulkan dengan format yang sama, jadi lebih gampang dicek.",
   },
   {
     chat: "Bukanya jam berapa? Alamatnya di mana?",
-    answer: "Satu halaman berisi info yang sering ditanyain.",
+    answer: "Info yang sering ditanyain dikumpulkan di satu halaman.",
   },
   {
     chat: "Aku punya ide, tapi mulai dari mana?",
-    answer: "Bikin versi kecil dulu, coba ke pengguna.",
+    answer: "Kita mulai dari versi kecil, lalu dicoba ke calon pengguna.",
   },
 ];
 

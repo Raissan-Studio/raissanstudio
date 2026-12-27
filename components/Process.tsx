@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  { title: "Ngobrol", detail: "Ceritakan kebutuhan dan konteksnya." },
-  { title: "Sepakati lingkup", detail: "Apa yang dibuat, apa yang tidak." },
-  { title: "Sketsa", detail: "Lihat arah bentuknya sebelum dibangun." },
-  { title: "Pengerjaan", detail: "Saya kerjakan, kamu dapat kabar mingguan." },
-  { title: "Uji, perbaikan, online", detail: "Dicek bareng, lalu dipublikasikan." },
+  { title: "Ngobrol", detail: "Ceritakan kebutuhanmu dan situasinya." },
+  { title: "Sepakati lingkup", detail: "Kita sepakati apa yang dibuat dan apa yang belum." },
+  { title: "Sketsa", detail: "Kamu lihat gambaran tampilannya sebelum dibangun." },
+  { title: "Pengerjaan", detail: "Saya kerjakan, dan kamu dapat kabar tiap minggu." },
+  { title: "Uji, perbaikan, online", detail: "Kita cek bareng, rapikan, lalu online." },
 ];
 
 export default function Process() {

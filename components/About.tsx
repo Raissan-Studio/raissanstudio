@@ -7,8 +7,9 @@ export default function About() {
             Yang bales chat kamu, yang ngerjain juga.
           </h2>
           <p className="about-text">
-            Raissan Studio itu studio produk digital independen dari Indonesia.
-            Kamu ngobrol langsung sama saya.
+            Raissan Studio adalah studio produk digital independen dari
+            Indonesia. Di sini kamu ngobrol langsung sama saya, dari cerita
+            pertama sampai hasilnya jadi.
           </p>
         </div>
       </div>
