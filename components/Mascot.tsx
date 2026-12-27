@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
-  mood?: "idle" | "push" | "celebrate";
+  mood?: "idle" | "push" | "celebrate" | "nope";
   className?: string;
 };
 
