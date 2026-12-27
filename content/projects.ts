@@ -19,7 +19,7 @@ export const projects: Project[] = [
     title: "Dapur Contoh",
     kind: "mandiri",
     summary:
-      "Form pesanan katering yang merangkum detail pesanan jadi satu pesan rapi.",
+      "Proyek konsep mandiri: form pesanan untuk katering fiktif. Pilih menu, isi acara, pesanannya langsung tersusun rapi.",
     problem:
       "Pesanan katering kecil sering datang lewat chat, lalu detailnya tercecer.",
     solution:
@@ -33,8 +33,13 @@ export const projects: Project[] = [
       "Belum ada akun atau riwayat pesanan.",
       "Belum terhubung ke pembayaran.",
     ],
-    images: [],
+    images: [
+      {
+        src: "/projects/dapur-contoh.webp",
+        alt: "Tampilan form pesanan Dapur Contoh di ponsel.",
+      },
+    ],
     demoUrl: "https://dapurkatering.vercel.app/",
-    published: false,
+    published: true,
   },
 ];

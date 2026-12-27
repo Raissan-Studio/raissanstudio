@@ -1,15 +1,15 @@
 const problems = [
   {
-    problem: "Pesanan tercecer di chat",
-    answer: "Form pesanan yang merangkum detail.",
+    chat: "Kak, pesanan saya yang kemarin gimana?",
+    answer: "Detail pesanan dikumpulkan dalam format yang sama.",
   },
   {
-    problem: "Orang susah cari info usahamu",
-    answer: "Halaman berisi layanan, jam, lokasi, kontak.",
+    chat: "Bukanya jam berapa? Alamatnya di mana?",
+    answer: "Satu halaman berisi info yang sering ditanyain.",
   },
   {
-    problem: "Punya ide tapi bingung mulai",
-    answer: "Versi awal dengan fitur terpenting.",
+    chat: "Aku punya ide, tapi mulai dari mana?",
+    answer: "Bikin versi kecil dulu, coba ke pengguna.",
   },
 ];
 
@@ -17,14 +17,15 @@ export default function ProblemList() {
   return (
     <section className="section light" aria-labelledby="masalah-title">
       <div className="site-container">
-        <p className="eyebrow">Masalah</p>
         <h2 id="masalah-title" className="type-h2 section-title">
-          Ada yang terasa familiar?
+          Pernah ngalamin ini?
         </h2>
         <div className="problem-list">
           {problems.map((item) => (
-            <div key={item.problem} className="problem-row">
-              <p className="problem-q type-h3">{item.problem}</p>
+            <div key={item.chat} className="problem-row">
+              <p className="problem-chat">
+                <span className="problem-bubble">{item.chat}</span>
+              </p>
               <p className="problem-a">{item.answer}</p>
             </div>
           ))}
