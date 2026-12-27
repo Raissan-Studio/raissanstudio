@@ -91,49 +91,51 @@ export default function Nav() {
 
   return (
     <header className={`nav${scrolled ? " nav-scrolled" : ""}`}>
-      <div className="site-container nav-inner">
-        <Link
-          href="/"
-          className="nav-brand"
-          aria-label="Raissan Studio, ke beranda"
-          onClick={() => setMenuOpen(false)}
-        >
-          <Image
-            src="/logo.webp"
-            alt=""
-            width={40}
-            height={40}
-            className="nav-logo"
-            priority
-          />
-          <span className="nav-wordmark">Raissan Studio</span>
-        </Link>
-
-        <nav className="nav-desktop" aria-label="Navigasi utama">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="nav-desktop-link">
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/kontak" className="btn btn-primary nav-cta">
-            Ngobrol yuk
+      <div className="site-container">
+        <div className="nav-inner">
+          <Link
+            href="/"
+            className="nav-brand"
+            aria-label="Raissan Studio, ke beranda"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Image
+              src="/logo.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="nav-logo"
+              priority
+            />
+            <span className="nav-wordmark">Raissan Studio</span>
           </Link>
-        </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="nav-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="menu-hp"
-          aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="nav-toggle-lines" aria-hidden="true">
-            <span />
-            <span />
-          </span>
-        </button>
+          <nav className="nav-desktop" aria-label="Navigasi utama">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} className="nav-desktop-link">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/kontak" className="btn btn-primary nav-cta">
+              Ngobrol yuk
+            </Link>
+          </nav>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="nav-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="menu-hp"
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="nav-toggle-lines" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </div>
 
       <div
