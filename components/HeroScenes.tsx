@@ -14,9 +14,8 @@ const demos: Record<Exclude<SceneKey, "pesanan">, Scene> = {
 
 function SimpleDemo({ scene }: { scene: Exclude<SceneKey, "pesanan"> }) {
   const data = demos[scene];
-  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const [phase, setPhase] = useState<"bubbles" | "gather" | "card">(reduced ? "card" : "bubbles");
-  const [visibleCount, setVisibleCount] = useState(reduced ? data.bubbles.length : 0);
+  const [phase, setPhase] = useState<"bubbles" | "gather" | "card">("bubbles");
+  const [visibleCount, setVisibleCount] = useState(0);
   const [run, setRun] = useState(0);
   const timers = useRef<number[]>([]);
   const clearTimers = () => { timers.current.forEach((t) => window.clearTimeout(t)); timers.current = []; };
@@ -31,11 +30,15 @@ function SimpleDemo({ scene }: { scene: Exclude<SceneKey, "pesanan"> }) {
   };
 
   useEffect(() => {
-    if (reduced) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      const t = window.setTimeout(() => { setPhase("card"); setVisibleCount(data.bubbles.length); }, 0);
+      return () => window.clearTimeout(t);
+    }
     const t = window.setTimeout(() => start(0), 0);
     return () => { window.clearTimeout(t); clearTimers(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, reduced]);
+  }, [scene]);
 
   const showCard = phase === "card";
   const gathering = phase === "gather";

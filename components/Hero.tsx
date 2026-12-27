@@ -7,17 +7,14 @@ import HeroScenes, { type SceneKey } from "@/components/HeroScenes";
 const words = "Ribet? Sini, dirapiin.".split(" ");
 
 export default function Hero() {
-  const [shown, setShown] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [shown, setShown] = useState(false);
   const [scene, setScene] = useState<SceneKey>("pesanan");
 
   useEffect(() => {
-    if (shown) return;
-    const t = window.setTimeout(() => setShown(true), 80);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setShown(true), reduce ? 0 : 80);
     return () => window.clearTimeout(t);
-  }, [shown]);
+  }, []);
 
   return (
     <section className="section hero" aria-labelledby="hero-title">
@@ -30,8 +27,7 @@ export default function Hero() {
                 className={`hero-word ${shown ? "is-shown" : ""}`}
                 style={{ transitionDelay: `${i * 70}ms` }}
               >
-                {word}
-                {i < words.length - 1 ? " " : ""}
+                {word}{i < words.length - 1 ? "\u00A0" : ""}
               </span>
             ))}
           </h1>

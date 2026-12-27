@@ -31,7 +31,7 @@ function shuffle<T>(arr: T[]) {
 }
 
 export default function OrderScene() {
-  const [order, setOrder] = useState<Chip[]>(() => shuffle(chipsData));
+  const [order, setOrder] = useState<Chip[]>(() => [...chipsData]);
   const [placed, setPlaced] = useState<Partial<Record<SlotKey, Chip>>>({});
   const [selected, setSelected] = useState<SlotKey | null>(null);
   const [mood, setMood] = useState<"idle" | "push" | "celebrate" | "nope">("idle");
