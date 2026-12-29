@@ -2,6 +2,7 @@ import About from "@/components/About";
 import ContactForm from "@/components/ContactForm";
 import Faq from "@/components/Faq";
 import Hero from "@/components/Hero";
+import OrderScene from "@/components/OrderScene";
 import ProblemList from "@/components/ProblemList";
 import Process from "@/components/Process";
 import ProjectFeature from "@/components/ProjectFeature";
@@ -12,6 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ProjectFeature />
+      <OrderScene />
       <ProblemList />
       <ServiceList />
       <Process />
