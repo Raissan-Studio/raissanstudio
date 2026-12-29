@@ -2,20 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
+type Expression = "santai" | "nyimak" | "ngerjain" | "senang";
+
 type Props = {
+  expression?: Expression;
+  size?: "small" | "big";
   mood?: "idle" | "push" | "celebrate" | "nope";
   className?: string;
 };
 
-export default function Mascot({ mood = "idle", className = "" }: Props) {
+export default function Mascot({ expression = "santai", size = "small", mood, className = "" }: Props) {
+  const resolved: Expression = mood === "push" ? "ngerjain" : mood === "celebrate" ? "senang" : mood === "nope" ? "santai" : expression;
   const ref = useRef<HTMLDivElement>(null);
   const [look, setLook] = useState({ x: 0, y: 0 });
   const [jump, setJump] = useState(false);
 
+  // Nyimak: melirik ke kursor saat pengunjung mengisi form.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const onMove = (e: PointerEvent) => {
+      if (resolved !== "nyimak" && resolved !== "santai") return;
       const el = ref.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -29,8 +36,9 @@ export default function Mascot({ mood = "idle", className = "" }: Props) {
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
-  }, []);
+  }, [resolved]);
 
+  // Senang: lompat saat form terkirim.
   useEffect(() => {
     const onSuccess = () => {
       setJump(true);
@@ -40,10 +48,20 @@ export default function Mascot({ mood = "idle", className = "" }: Props) {
     return () => window.removeEventListener("raissan:form-success", onSuccess);
   }, []);
 
+  // Ngerjain: bounce on expression change.
+  useEffect(() => {
+    if (resolved !== "ngerjain") return;
+    const t = window.setTimeout(() => {}, 0);
+    return () => window.clearTimeout(t);
+  }, [resolved]);
+
+  const sizeClass = size === "big" ? "mascot-big" : "";
+  const exprClass = `expr-${resolved}`;
+
   return (
     <div
       ref={ref}
-      className={`mascot mood-${mood} ${jump ? "is-jumping" : ""} ${className}`.trim()}
+      className={`mascot ${exprClass} ${sizeClass} ${jump ? "is-jumping" : ""} ${className}`.trim()}
       aria-hidden="true"
     >
       <div className="mascot-body">

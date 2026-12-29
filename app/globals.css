@@ -528,88 +528,83 @@ h3 {
   padding-block: 96px;
 }
 
-/* Hero: full-screen rapi pembuka */
-.hero-full {
-  position: relative;
-  min-height: 100svh;
+/* Hero: tengah, Si Kotak besar, latar terang */
+.hero-centered {
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
-  margin: 0;
-}
-.hero-full.is-rapi {
-  background: var(--surface);
-}
-.hero-inner {
-  position: relative;
-  width: 100%;
-  max-width: var(--container, 1120px);
-  margin-inline: auto;
-  padding: 40px 20px;
-  box-sizing: border-box;
-}
-.hero-letters {
-  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 90vw;
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  margin: 0;
   text-align: center;
+  padding-block: 72px;
+}
+.hero-centered-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
+  max-width: 760px;
+  margin-inline: auto;
 }
-.hero-letter {
-  display: inline-block;
-  transform-origin: center center;
-  will-change: transform;
-  cursor: pointer;
-  transition: transform 120ms cubic-bezier(.2,1,.36,1);
-  padding: 0 6px;
+.hero-mascot-big {
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hero-letter-gone { opacity: 0; }
-.mascot-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 4px 10px rgba(166,232,207,0.5);
-  margin-top: -10px;
-  will-change: transform;
+.hero-mascot-big .mascot {
+  position: relative;
+  left: 0;
+  bottom: 0;
+  width: 160px;
+  height: 160px;
+  margin: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-letter {
-    transition: none !important;
-    animation: none !important;
-  }
-  .mascot-dot { animation: none !important; }
+.hero-mascot-big .mascot-body {
+  width: 160px;
+  height: 160px;
+  border-radius: 32px;
 }
-@media (min-width: 768px) {
-  .hero-letters { font-size: clamp(72px, 14vw, 120px); }
+.hero-mascot-big .mascot-face {
+  gap: 28px;
 }
-.btn-rapiin {
-  font-size: 22px;
-  padding: 0 34px;
-  min-height: 60px;
-  margin-top: 18px;
+.hero-mascot-big .mascot-eye {
+  width: 18px;
+  height: 18px;
 }
-.hero-copy {
-  max-width: 640px;
-  margin: 30px auto 0;
-  text-align: center;
-  font-family: var(--font-inter), system-ui, sans-serif;
+.hero-title-centered {
+  margin: 8px 0 0;
+  max-width: 760px;
 }
-.hero-lead {
-  margin: 0 0 20px;
+.hero-lead-centered {
+  margin: 0;
   color: var(--muted);
   font-size: 19px;
   line-height: 30px;
-  opacity: 0.55;
+  max-width: 560px;
 }
-.hero-copy .btn-rapiin { margin-top: 12px; }
+.hero-actions-centered {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+/* Mascot: ekspresi */
+.mascot.expr-santai .mascot-body { animation: mascot-blink 3.2s ease-in-out infinite; }
+.mascot.expr-nyimak .mascot-body { transform: rotate(-2deg); }
+.mascot.expr-ngerjain .mascot-body { animation: mascot-wobble 0.6s ease-in-out infinite; }
+.mascot.expr-senang.is-jumping .mascot-body { animation: mascot-jump 700ms cubic-bezier(.2,1.1,.4,1); }
+@keyframes mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+@keyframes mascot-wobble {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot.expr-santai .mascot-body { animation: none; }
+  .mascot.expr-ngerjain .mascot-body { animation: none; }
+}
 /* Tidy motion */
 .tidy-motion {
   width: 100%;
